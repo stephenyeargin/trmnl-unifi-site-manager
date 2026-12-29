@@ -1,41 +1,62 @@
+{% assign connected_count = 0 %}
+{% for site in unifi_sites %}
+  {% assign site_host = unifi_hosts | where: 'id', site.hostId | first %}
+  {% if site_host.reportedState.state == 'connected' %}{% assign connected_count = connected_count | plus: 1 %}{% endif %}
+{% endfor %}
+{% if connected_count > 1 %}
+  {% assign device_limit = 6 %}
+  {% assign device_limit_lg = 11 %}
+{% else %}
+  {% assign device_limit = 12 %}
+  {% assign device_limit_lg = 19 %}
+{% endif %}
+
 <div class="layout layout--col layout--top">
 {% for site in unifi_sites %}
-  <div class="stretch flex flex--col flex--left w--full">
-  {% for host in unifi_hosts %}
-    {% if host.id == site.hostId %}
-      {% render "host_card", host: host, site: site %}
-      {% if unifi_show_devices == 'yes' %}
-      <div
-        class="columns stretch"
-        data-overflow="true"
-        data-overflow-min-cols="2"
-        data-overflow-max-cols="3"
-        data-overflow-max-cols-lg="4"
-        data-overflow-counter="true"
-      >
-        <div class="column">
-        {% for device_group in unifi_devices %}
-          {% if device_group.hostId == host.id %}
-            {% for device in device_group.devices %}
-              {% render "device_card", device: device, device_group: device_group, host: host, site: site %}
-            {% endfor %}
-          {% endif %}
-        {% endfor %}
+  {% assign host = unifi_hosts | where: 'id', site.hostId | first %}
+  {% if host %}
+  <div class="flex flex--col flex--left w--full{% unless forloop.last %} mb--4{% endunless %}">
+    {% render "host_card", host: host, site: site %}
+    {% if unifi_show_devices == 'yes' and host.reportedState.state == 'connected' %}
+    {% assign device_group = unifi_devices | where: 'hostId', host.id | first %}
+    {% assign device_count = device_group.devices | size %}
+    <div class="grid grid--cols-3 lg:grid--cols-4 portrait:grid--cols-2 lg:portrait:grid--cols-3 w--full mt--2">
+      {% for device in device_group.devices limit: device_limit_lg %}
+        {% if forloop.index > device_limit %}
+        <div class="hidden lg:visible">{% render "device_card", device: device %}</div>
+        {% else %}
+        {% render "device_card", device: device %}
+        {% endif %}
+      {% endfor %}
+      {% if device_count > device_limit %}
+      <div class="item lg:hidden">
+        <div class="meta"></div>
+        <div class="content">
+          <span class="title title--small">And {{ device_count | minus: device_limit }} more</span>
         </div>
       </div>
       {% endif %}
+      {% if device_count > device_limit_lg %}
+      <div class="hidden lg:visible">
+        <div class="item">
+          <div class="meta"></div>
+          <div class="content">
+            <span class="title title--base">And {{ device_count | minus: device_limit_lg }} more</span>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
     {% endif %}
-  {% endfor %}
   </div>
+  {% endif %}
 {% else %}
   <span class="title">No sites available.</span>
 {% endfor %}
 </div>
 
-
 <div class="title_bar">
-  <img class="image" src="https://avatars.githubusercontent.com/u/3934889?s=200&v=4" />
+  <img class="image image-stroke" src="{{ ubiquiti_logo }}" />
   <span class="title">Site Dashboard</span>
   <span class="instance">{{ trmnl.plugin_settings.instance_name }}</span>
 </div>
-

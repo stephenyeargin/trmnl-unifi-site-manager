@@ -1,0 +1,253 @@
+{
+  "lockfile-version": 1,
+  "manifest": {
+    "schema-version": "1.19.0",
+    "install": {
+      "imagemagick": {
+        "pkg-path": "imagemagick"
+      },
+      "ruby": {
+        "pkg-path": "ruby_4_0"
+      }
+    },
+    "hook": {
+      "on-activate": "  export GEM_HOME=\"$FLOX_ENV_CACHE/gems\"\n  export GEM_PATH=\"$GEM_HOME\"\n  export PATH=\"$GEM_HOME/bin:$PATH\"\n  if [ ! -x \"$GEM_HOME/bin/trmnlp\" ]; then\n    gem install --no-document trmnl_preview\n  fi\n"
+    },
+    "options": {},
+    "services": {
+      "trmnlp": {
+        "command": "bin/dev"
+      }
+    }
+  },
+  "packages": [
+    {
+      "attr_path": "imagemagick",
+      "broken": false,
+      "derivation": "/nix/store/ki9x75libb85qc3jwaymxaxkw5jq3nqp-imagemagick-7.1.2-38.drv",
+      "description": "Software suite to create, edit, compose, or convert bitmap images",
+      "install_id": "imagemagick",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
+      "name": "imagemagick-7.1.2-38",
+      "pname": "imagemagick",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T05:48:59.463188Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "7.1.2-38",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "dev": "/nix/store/8aqdnr6mbj06iakmj8n7gijdfw5qhwwx-imagemagick-7.1.2-38-dev",
+        "doc": "/nix/store/f0y07jga1p267mjfikq2lx7qk3w93chq-imagemagick-7.1.2-38-doc",
+        "out": "/nix/store/y7vx9bac4g6i0s28kgik1nmjskdcnrh5-imagemagick-7.1.2-38"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "imagemagick",
+      "broken": false,
+      "derivation": "/nix/store/qgsd6d230ccvkry370s5rrkwi12gkasz-imagemagick-7.1.2-38.drv",
+      "description": "Software suite to create, edit, compose, or convert bitmap images",
+      "install_id": "imagemagick",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
+      "name": "imagemagick-7.1.2-38",
+      "pname": "imagemagick",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:13:36.084586Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "7.1.2-38",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "dev": "/nix/store/86gkis12ijiszpkgfia7xp70lj7bp14y-imagemagick-7.1.2-38-dev",
+        "doc": "/nix/store/dh8l1azfbg99fsc9k26kk7plsqgks9s5-imagemagick-7.1.2-38-doc",
+        "out": "/nix/store/fq4z17ishp9glnk6v15pypy8cixcwajl-imagemagick-7.1.2-38"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "imagemagick",
+      "broken": false,
+      "derivation": "/nix/store/zcj6mz9rcyh1h9j07pn5vc1i11r8sssw-imagemagick-7.1.2-38.drv",
+      "description": "Software suite to create, edit, compose, or convert bitmap images",
+      "install_id": "imagemagick",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
+      "name": "imagemagick-7.1.2-38",
+      "pname": "imagemagick",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:40:30.905762Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "7.1.2-38",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "dev": "/nix/store/708gp4jr3x57gxsmjqir98jfwwgl6nn0-imagemagick-7.1.2-38-dev",
+        "doc": "/nix/store/470zvgpjjgkp0shkaxjpyz768db2vcxw-imagemagick-7.1.2-38-doc",
+        "out": "/nix/store/2qmm8amzbl1s98ma8mqqmylr37gpfg9p-imagemagick-7.1.2-38"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "ruby_4_0",
+      "broken": false,
+      "derivation": "/nix/store/nkd5qzry568rg144hnilhcp4fm66cri1-ruby-4.0.10.drv",
+      "description": "Object-oriented language for quick and easy programming",
+      "install_id": "ruby",
+      "license": "Ruby",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
+      "name": "ruby-4.0.10",
+      "pname": "ruby_4_0",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T05:48:59.670672Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.0.10",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "devdoc": "/nix/store/xsas0a310xj8v7y1r7i9ajq2qwmrzcm7-ruby-4.0.10-devdoc",
+        "out": "/nix/store/cjwmv2qy0ynzh4nvglv2kwp0s877j9vb-ruby-4.0.10"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "ruby_4_0",
+      "broken": false,
+      "derivation": "/nix/store/rvj1znqab8lvcbk9yxdm3g2c1z3q2s6g-ruby-4.0.10.drv",
+      "description": "Object-oriented language for quick and easy programming",
+      "install_id": "ruby",
+      "license": "Ruby",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
+      "name": "ruby-4.0.10",
+      "pname": "ruby_4_0",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:13:36.250182Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.0.10",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "devdoc": "/nix/store/vs0ykklycabl845mylmns3aw9jy8ig7b-ruby-4.0.10-devdoc",
+        "out": "/nix/store/yfnil87ik2wfxijk409vi72gybw7q93x-ruby-4.0.10"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "ruby_4_0",
+      "broken": false,
+      "derivation": "/nix/store/vbp526q389f7ss12qk9gzfqic8k5vsln-ruby-4.0.10.drv",
+      "description": "Object-oriented language for quick and easy programming",
+      "install_id": "ruby",
+      "license": "Ruby",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=08188e72276848880a783b2a36619fe3766f3173",
+      "name": "ruby-4.0.10",
+      "pname": "ruby_4_0",
+      "rev": "08188e72276848880a783b2a36619fe3766f3173",
+      "rev_count": 1152056,
+      "rev_date": "2026-12-26T07:53:29Z",
+      "scrape_date": "2026-12-28T06:40:31.070952Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.0.10",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "devdoc": "/nix/store/nbrklh2471p43cqij2k6xmhnw110lx42-ruby-4.0.10-devdoc",
+        "out": "/nix/store/iabzzfd2k2md8jp5zmrjcdrpc24zcqwr-ruby-4.0.10"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    }
+  ],
+  "compose": {
+    "composer": {
+      "schema-version": "1.19.0",
+      "options": {},
+      "include": {
+        "environments": [
+          {
+            "remote": "stephenyeargin/trmnl-dev-environment"
+          }
+        ]
+      }
+    },
+    "include": [
+      {
+        "manifest": {
+          "schema-version": "1.19.0",
+          "description": "An environment for building TRMNL plugins",
+          "install": {
+            "imagemagick": {
+              "pkg-path": "imagemagick"
+            },
+            "ruby": {
+              "pkg-path": "ruby_4_0"
+            }
+          },
+          "hook": {
+            "on-activate": "  export GEM_HOME=\"$FLOX_ENV_CACHE/gems\"\n  export GEM_PATH=\"$GEM_HOME\"\n  export PATH=\"$GEM_HOME/bin:$PATH\"\n  if [ ! -x \"$GEM_HOME/bin/trmnlp\" ]; then\n    gem install --no-document trmnl_preview\n  fi\n"
+          },
+          "options": {},
+          "services": {
+            "trmnlp": {
+              "command": "bin/dev"
+            }
+          }
+        },
+        "name": "trmnl-dev-environment",
+        "descriptor": {
+          "remote": "stephenyeargin/trmnl-dev-environment"
+        }
+      }
+    ],
+    "warnings": []
+  }
+}
