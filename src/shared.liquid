@@ -25,7 +25,7 @@
         </div>
         {% endunless %}
       </div>
-      <div>
+      <div{% unless stacked or compact %} class="text--right portrait:text--left"{% endunless %}>
         {% assign active_wan = site.wans.active %}
         {% if host.reportedState.state != 'connected' %}
         <div class="mb--1">
